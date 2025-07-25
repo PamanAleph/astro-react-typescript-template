@@ -37,7 +37,7 @@ sequenceDiagram
 
 ## Komponen Arsitektur
 
--   **Astro Server**: Bertanggung jawab untuk Server-Side Rendering (SSR) halaman `.astro`. Ini merakit komponen UI dan mengirimkan HTML statis ke browser untuk pemuatan awal yang cepat.
--   **React Components**: Komponen interaktif yang ditulis dalam React. Mereka dapat di-render di server oleh Astro atau di-hidrasi di sisi klien untuk fungsionalitas dinamis.
--   **API Routes**: Endpoint backend yang dibuat menggunakan file-based routing Astro di `src/pages/api`. Mereka menangani logika bisnis, berinteraksi dengan database atau layanan eksternal, dan mengembalikan data dalam format JSON.
--   **Zod Schemas**: Digunakan untuk memvalidasi payload yang masuk di API Routes dan untuk validasi form di sisi klien, memastikan integritas data di seluruh aplikasi.
+- **Astro Server**: Bertanggung jawab untuk Server-Side Rendering (SSR) halaman `.astro`. Ini merakit komponen UI dan mengirimkan HTML statis ke browser untuk pemuatan awal yang cepat.
+- **React Components**: Komponen interaktif yang ditulis dalam React. Mereka dapat di-render di server oleh Astro atau di-hidrasi di sisi klien untuk fungsionalitas dinamis.
+- **API Routes**: Endpoint backend yang dibuat menggunakan file-based routing Astro di `src/pages/api`. Mereka menangani logika bisnis, berinteraksi dengan database atau layanan eksternal, dan mengembalikan data dalam format JSON.
+- **Zod Schemas**: Digunakan untuk memvalidasi payload yang masuk di API Routes dan untuk validasi form di sisi klien, memastikan integritas data di seluruh aplikasi.

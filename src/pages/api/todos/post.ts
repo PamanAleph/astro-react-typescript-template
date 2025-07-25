@@ -29,8 +29,9 @@ export const POST: APIRoute = async ({ request }) => {
         'Content-Type': 'application/json',
       },
     });
-  } catch (error: any) {
-    return new Response(JSON.stringify({ msg: `Server Error: ${error.message}` }), {
+  } catch (error: unknown) {
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+    return new Response(JSON.stringify({ msg: `Server Error: ${errorMessage}` }), {
       status: 500,
       headers: {
         'Content-Type': 'application/json',

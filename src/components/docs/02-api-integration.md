@@ -59,7 +59,7 @@ const TodoList = () => {
 
   return (
     <ul>
-      {todos.map((todo) => (
+      {todos.map(todo => (
         <li key={todo.id}>{todo.task}</li>
       ))}
     </ul>
@@ -104,7 +104,7 @@ const handleSubmit = async (event: React.FormEvent) => {
 
 ## Standar
 
--   **Gunakan Custom Hooks**: Selalu enkapsulasi logika pengambilan data yang kompleks atau dapat digunakan kembali di dalam custom hooks.
--   **Tangani State**: Selalu tangani state `loading` dan `error` untuk memberikan umpan balik yang jelas kepada pengguna.
--   **Gunakan Konstanta API**: Simpan URL endpoint API di `src/constant/api.ts` untuk menghindari string hardcoded.
--   **Validasi Sisi Klien**: Gunakan Zod untuk memvalidasi data form sebelum mengirimkannya ke API untuk mengurangi permintaan yang tidak perlu.
+- **Gunakan Custom Hooks**: Selalu enkapsulasi logika pengambilan data yang kompleks atau dapat digunakan kembali di dalam custom hooks.
+- **Tangani State**: Selalu tangani state `loading` dan `error` untuk memberikan umpan balik yang jelas kepada pengguna.
+- **Gunakan Konstanta API**: Simpan URL endpoint API di `src/constant/api.ts` untuk menghindari string hardcoded.
+- **Validasi Sisi Klien**: Gunakan Zod untuk memvalidasi data form sebelum mengirimkannya ke API untuk mengurangi permintaan yang tidak perlu.

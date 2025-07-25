@@ -25,9 +25,9 @@ src/components/shared/
         └── types.ts            # Definisi tipe dan antarmuka untuk komponen
 ```
 
--   **`Input.tsx`**: File utama yang berisi implementasi komponen React.
--   **`index.ts`**: Titik masuk untuk komponen, mengekspor komponen utama dan tipe apa pun yang relevan.
--   **`types.ts`**: Berisi semua definisi `interface` dan `type` yang spesifik untuk komponen tersebut.
+- **`Input.tsx`**: File utama yang berisi implementasi komponen React.
+- **`index.ts`**: Titik masuk untuk komponen, mengekspor komponen utama dan tipe apa pun yang relevan.
+- **`types.ts`**: Berisi semua definisi `interface` dan `type` yang spesifik untuk komponen tersebut.
 
 ## Membuat Komponen Baru
 

@@ -83,27 +83,30 @@ Untuk detail lebih lanjut tentang arsitektur dan standar pengkodean, silakan mer
 
 Semua perintah dijalankan dari root proyek di terminal:
 
-| Command                 | Aksi                                             |
-| :---------------------- | :----------------------------------------------- |
-| `npm install`           | Menginstal dependensi                            |
-| `npm run dev`           | Memulai server pengembangan di `localhost:4321`  |
-| `npm run build`         | Membangun situs produksi Anda ke `./dist/`       |
-| `npm run preview`       | Melihat pratinjau build Anda secara lokal        |
+| Command           | Aksi                                            |
+| :---------------- | :---------------------------------------------- |
+| `npm install`     | Menginstal dependensi                           |
+| `npm run dev`     | Memulai server pengembangan di `localhost:4321` |
+| `npm run build`   | Membangun situs produksi Anda ke `./dist/`      |
+| `npm run preview` | Melihat pratinjau build Anda secara lokal       |
 
 ## ✅ Memulai
 
 1.  **Clone repositori ini:**
+
     ```sh
     git clone <URL_REPOSITORI_ANDA>
     cd astro-react-typescript
     ```
 
 2.  **Instal dependensi:**
+
     ```sh
     npm install
     ```
 
 3.  **Jalankan server pengembangan:**
+
     ```sh
     npm run dev
     ```

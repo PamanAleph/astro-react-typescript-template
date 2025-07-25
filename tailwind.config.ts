@@ -1,9 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    './src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}',
-    './public/**/*.html',
-  ],
+  content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}', './public/**/*.html'],
   theme: {
     extend: {
       // Custom colors
@@ -48,7 +45,7 @@ export default {
           950: '#4a044e',
         },
       },
-      
+
       // Custom fonts
       fontFamily: {
         sans: [
@@ -62,36 +59,29 @@ export default {
           'Arial',
           'sans-serif',
         ],
-        mono: [
-          'JetBrains Mono',
-          'Fira Code',
-          'Consolas',
-          'Monaco',
-          'Courier New',
-          'monospace',
-        ],
+        mono: ['JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', 'Courier New', 'monospace'],
       },
-      
+
       // Custom spacing
       spacing: {
         '18': '4.5rem',
         '88': '22rem',
         '128': '32rem',
       },
-      
+
       // Custom border radius
       borderRadius: {
         '4xl': '2rem',
         '5xl': '2.5rem',
       },
-      
+
       // Custom shadows
       boxShadow: {
-        'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
-        'medium': '0 4px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
-        'hard': '0 10px 40px -10px rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+        soft: '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
+        medium: '0 4px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+        hard: '0 10px 40px -10px rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
       },
-      
+
       // Custom animations
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',
@@ -99,7 +89,7 @@ export default {
         'slide-down': 'slideDown 0.3s ease-out',
         'bounce-slow': 'bounce 2s infinite',
       },
-      
+
       // Custom keyframes
       keyframes: {
         fadeIn: {
@@ -115,7 +105,6 @@ export default {
           '100%': { transform: 'translateY(0)', opacity: '1' },
         },
       },
-      
     },
   },
   plugins: [
