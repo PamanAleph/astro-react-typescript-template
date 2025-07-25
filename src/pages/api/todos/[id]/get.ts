@@ -1,7 +1,10 @@
 import type { APIRoute } from 'astro';
 import { API_URL } from '../../../../constant/api';
 
-// GET a single todo by ID
+// Enable server-side rendering for dynamic API routes
+export const prerender = false;
+
+// GET a todo by ID
 export const GET: APIRoute = async ({ params }) => {
   const { id } = params;
   try {

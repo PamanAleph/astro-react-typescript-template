@@ -1,7 +1,10 @@
 import type { APIRoute } from 'astro';
 import { API_URL } from '../../../../constant/api';
 
-// PATCH (partially update) a todo by ID
+// Enable server-side rendering for dynamic API routes
+export const prerender = false;
+
+// PATCH (partial update) a todo by ID
 export const PATCH: APIRoute = async ({ params, request }) => {
   const { id } = params;
   try {

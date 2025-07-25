@@ -1,6 +1,9 @@
 import type { APIRoute } from 'astro';
 import { API_URL } from '../../../../constant/api';
 
+// Enable server-side rendering for dynamic API routes
+export const prerender = false;
+
 // DELETE a todo by ID
 export const DELETE: APIRoute = async ({ params }) => {
   const { id } = params;
