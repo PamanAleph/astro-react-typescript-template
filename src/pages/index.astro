@@ -1,7 +1,8 @@
 ---
 import DummyLayout from "../layout/DummyLayout.astro";
+import { TodosPage } from "../components/content/index/ui/TodosPage";
 ---
 
 <DummyLayout>
-	<h1>Hello World</h1>
+	<TodosPage client:load />
 </DummyLayout>
