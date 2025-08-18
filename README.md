@@ -92,11 +92,42 @@ Semua perintah dijalankan dari root proyek di terminal:
 
 ## ✅ Memulai
 
+### Cara 1: Menggunakan Initializer (Direkomendasikan)
+
+```sh
+# Buat proyek baru dengan nama yang Anda inginkan
+npm create @pamanaleph/astro@latest my-awesome-project
+
+# Masuk ke direktori proyek
+cd my-awesome-project
+
+# Jalankan server pengembangan
+npm run dev
+```
+
+### Cara 2: Menggunakan Astro Official CLI
+
+```sh
+# Buat proyek baru menggunakan template terbaru
+npm create astro@latest my-project -- --template github:PamanAleph/astro-react-typescript-template
+
+# Masuk ke direktori proyek
+cd my-project
+
+# Instal dependensi
+npm install
+
+# Jalankan server pengembangan
+npm run dev
+```
+
+### Cara 3: Clone Manual
+
 1.  **Clone repositori ini:**
 
     ```sh
-    git clone <URL_REPOSITORI_ANDA>
-    cd astro-react-typescript
+    git clone https://github.com/PamanAleph/astro-react-typescript-template.git
+    cd astro-react-typescript-template
     ```
 
 2.  **Instal dependensi:**
@@ -111,7 +142,17 @@ Semua perintah dijalankan dari root proyek di terminal:
     npm run dev
     ```
 
-    Aplikasi Anda sekarang akan berjalan di [http://localhost:4321](http://localhost:4321).
+Aplikasi Anda sekarang akan berjalan di [http://localhost:4321](http://localhost:4321).
+
+### Opsi Tambahan untuk Initializer
+
+```sh
+# Gunakan tag/branch/commit tertentu
+npm create @pamanaleph/astro@latest my-project -- --ref v0.1.0
+
+# Skip instalasi dependensi otomatis
+npm create @pamanaleph/astro@latest my-project -- --no-install
+```
 
 ## 📚 Pelajari Lebih Lanjut
 

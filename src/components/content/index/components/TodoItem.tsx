@@ -5,7 +5,7 @@ interface TodoItemProps {
   onDelete: (id: number) => void;
 }
 
-export const TodoItem = ({ todo, onDelete }: TodoItemProps)=> {
+export const TodoItem = ({ todo, onDelete }: TodoItemProps) => {
   return (
     <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
       <div className="flex items-center space-x-3">

@@ -5,6 +5,7 @@ Panduan ini menjelaskan alur kerja pengembangan yang direkomendasikan untuk proy
 ## Setup Awal untuk Developer Baru
 
 ### 1. Clone dan Install Dependencies
+
 ```bash
 git clone <repository-url>
 cd astro-react-typescript
@@ -12,14 +13,18 @@ npm install
 ```
 
 ### 2. Install VS Code Extensions (Direkomendasikan)
+
 Setelah membuka proyek di VS Code, Anda akan diminta untuk menginstal ekstensi yang direkomendasikan:
+
 - **Astro**: Dukungan syntax highlighting dan IntelliSense untuk file .astro
 - **ESLint**: Linting real-time dan auto-fix
 - **Prettier**: Code formatting otomatis
 - **Tailwind CSS IntelliSense**: Autocomplete untuk class Tailwind
 
 ### 3. Konfigurasi Editor
+
 File `.vscode/settings.json` sudah dikonfigurasi untuk:
+
 - Auto-fix ESLint saat save
 - Format dengan Prettier saat save
 - Validasi ESLint untuk semua file type yang didukung
@@ -27,6 +32,7 @@ File `.vscode/settings.json` sudah dikonfigurasi untuk:
 ## Alur Kerja Harian
 
 ### 1. Sebelum Mulai Coding
+
 ```bash
 # Pastikan dependencies up-to-date
 npm install
@@ -41,6 +47,7 @@ npm run code:check
 ### 2. Selama Development
 
 #### Menulis Kode Baru
+
 1. **Ikuti Naming Conventions**:
    - Komponen: `PascalCase` (contoh: `InputForm.tsx`, `UserCard.astro`)
    - File lain: `kebab-case` (contoh: `api-client.ts`, `user-utils.ts`)
@@ -48,16 +55,17 @@ npm run code:check
    - Konstanta: `UPPER_SNAKE_CASE`
 
 2. **Gunakan TypeScript dengan Ketat**:
+
    ```typescript
    // ✅ Baik - Explicit types
    const getUserData = async (id: string): Promise<User> => {
      // implementation
-   }
-   
+   };
+
    // ❌ Buruk - Implicit any
-   const getUserData = async (id) => {
+   const getUserData = async id => {
      // implementation
-   }
+   };
    ```
 
 3. **Validasi dengan Zod**:
@@ -70,6 +78,7 @@ npm run code:check
    ```
 
 #### Auto-fixing Issues
+
 ```bash
 # Fix ESLint issues otomatis
 npm run lint:fix
@@ -84,6 +93,7 @@ npm run lint:fix && npm run format
 ### 3. Sebelum Commit
 
 #### Checklist Pre-commit
+
 ```bash
 # 1. Pastikan tidak ada ESLint errors
 npm run lint:check
@@ -99,6 +109,7 @@ npm run dev # dan test manual di browser
 ```
 
 #### Git Commit Best Practices
+
 ```bash
 # Format commit message
 git commit -m "feat: add user authentication component"
@@ -112,6 +123,7 @@ git commit -m "refactor: improve error handling in forms"
 ### ESLint Errors yang Sering Muncul
 
 #### 1. `@typescript-eslint/no-explicit-any`
+
 ```typescript
 // ❌ Problem
 const data: any = await fetch('/api/data');
@@ -125,6 +137,7 @@ const data: ApiResponse = await fetch('/api/data').then(r => r.json());
 ```
 
 #### 2. `@typescript-eslint/explicit-function-return-type`
+
 ```typescript
 // ❌ Problem
 const MyComponent = ({ title }) => {
@@ -141,6 +154,7 @@ const MyComponent: FC<Props> = ({ title }) => {
 ```
 
 #### 3. `curly` - Missing braces
+
 ```typescript
 // ❌ Problem
 if (condition) return;
@@ -154,6 +168,7 @@ if (condition) {
 ### Performance Tips
 
 #### 1. ESLint Performance
+
 ```bash
 # Jika ESLint lambat, jalankan hanya pada file yang berubah
 npx eslint src/components/MyComponent.tsx
@@ -163,6 +178,7 @@ npx eslint --cache .
 ```
 
 #### 2. Development Server
+
 ```bash
 # Jika dev server lambat, restart
 Ctrl+C
@@ -172,6 +188,7 @@ npm run dev
 ## Struktur Pengembangan Fitur Baru
 
 ### 1. Membuat Komponen Baru
+
 ```bash
 # 1. Buat direktori komponen
 mkdir src/components/shared/components/NewComponent
@@ -183,13 +200,14 @@ touch src/components/shared/components/NewComponent/types.ts
 ```
 
 ### 2. Template Komponen
+
 ```typescript
 // NewComponent.tsx
 import type { FC } from 'react';
 import type { NewComponentProps } from './types';
 
-const NewComponent: FC<NewComponentProps> = ({ 
-  // destructure props here 
+const NewComponent: FC<NewComponentProps> = ({
+  // destructure props here
 }) => {
   return (
     <div className="">
@@ -215,6 +233,7 @@ export type { NewComponentProps } from './types';
 ```
 
 ### 3. Membuat API Route Baru
+
 ```typescript
 // src/pages/api/new-endpoint.ts
 import type { APIRoute } from 'astro';
@@ -229,17 +248,17 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
     const validatedData = requestSchema.parse(body);
-    
+
     // Process request
-    
+
     return new Response(JSON.stringify({ success: true }), {
       status: 200,
-      headers: { 'Content-Type': 'application/json' }
+      headers: { 'Content-Type': 'application/json' },
     });
   } catch (error) {
     return new Response(JSON.stringify({ error: 'Invalid request' }), {
       status: 400,
-      headers: { 'Content-Type': 'application/json' }
+      headers: { 'Content-Type': 'application/json' },
     });
   }
 };
@@ -250,6 +269,7 @@ export const prerender = false;
 ## Monitoring dan Debugging
 
 ### 1. ESLint Output Analysis
+
 ```bash
 # Lihat summary issues
 npm run lint | grep "✖"
@@ -259,6 +279,7 @@ npx eslint src/path/to/file.ts
 ```
 
 ### 2. Build Analysis
+
 ```bash
 # Check build size
 npm run build
@@ -266,6 +287,7 @@ npm run build
 ```
 
 ### 3. Development Debugging
+
 ```typescript
 // Gunakan console.log dengan eslint-disable untuk debugging sementara
 // eslint-disable-next-line no-console
