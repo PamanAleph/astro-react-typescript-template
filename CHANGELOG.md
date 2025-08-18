@@ -1,3 +1,10 @@
+# [0.4.0](https://github.com/PamanAleph/astro-multi-framework-template/compare/v0.3.0...v0.4.0) (2025-08-18)
+
+
+### Features
+
+* add vue template ([647ae10](https://github.com/PamanAleph/astro-multi-framework-template/commit/647ae10c0a679e06139b295f3384a78ddcdbed52))
+
 # [0.3.0](https://github.com/PamanAleph/astro-react-typescript-template/compare/v0.2.0...v0.3.0) (2025-08-18)
 
 
