@@ -1,3 +1,10 @@
+# [0.2.0](https://github.com/PamanAleph/astro-react-typescript-template/compare/v0.1.1...v0.2.0) (2025-08-18)
+
+
+### Features
+
+* add project documentation and npm configuration ([227ac14](https://github.com/PamanAleph/astro-react-typescript-template/commit/227ac14bec608501851d5be0645558140dde6c3f))
+
 ## [0.1.1](https://github.com/PamanAleph/astro-react-typescript-template/compare/v0.1.0...v0.1.1) (2025-08-18)
 
 
