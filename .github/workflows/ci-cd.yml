@@ -1,4 +1,4 @@
-name: BOM Check
+name: CI/CD Pipeline
 
 on:
   push:
@@ -6,13 +6,20 @@ on:
   pull_request:
     branches: [master]
 
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
 jobs:
-  bom-check:
+  ci-cd:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -58,3 +65,12 @@ jobs:
 
       - name: Run BOM check script
         run: npm run bom:check
+
+      - name: Run tests
+        run: npm test
+
+      - name: Release (only on push to master)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          GITHUB_TOKEN: ${{ secrets.USER_TOKEN }}
+        run: npx semantic-release
