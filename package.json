@@ -2,6 +2,14 @@
   "name": "astro-react-typescript",
   "type": "module",
   "version": "0.0.1",
+  "files": [
+    "src/",
+    "public/",
+    "astro.config.mjs",
+    "tsconfig.json",
+    "README.md",
+    ".env.example"
+  ],
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

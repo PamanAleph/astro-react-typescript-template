@@ -1,0 +1,64 @@
+# Development and CI/CD files
+.github/
+.husky/
+.vscode/
+
+# Configuration files for development
+.editorconfig
+.gitattributes
+.prettierrc
+.prettierignore
+.releaserc.json
+eslint.config.js
+
+# Documentation for contributors
+src/docs/
+CHANGELOG.md
+
+# Git files
+.git/
+.gitignore
+
+# Environment files
+.env*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp

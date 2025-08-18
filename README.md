@@ -154,9 +154,43 @@ npm create @pamanaleph/astro@latest my-project -- --ref v0.1.0
 npm create @pamanaleph/astro@latest my-project -- --no-install
 ```
 
+## 🤝 Contributing
+
+Ingin berkontribusi pada template ini? Kami sangat menghargai kontribusi Anda!
+
+### Untuk Contributors
+
+Jika Anda ingin berkontribusi pada pengembangan template ini:
+
+1. **Baca panduan kontribusi**: Lihat [CONTRIBUTING.md](./CONTRIBUTING.md) untuk setup development environment
+2. **Fork repository**: Fork repository ini ke akun GitHub Anda
+3. **Setup development**: Ikuti instruksi di CONTRIBUTING.md untuk setup tools development
+4. **Buat perubahan**: Implementasikan fitur atau perbaikan
+5. **Submit PR**: Buat Pull Request dengan deskripsi yang jelas
+
+### Development Tools
+
+Template ini menggunakan berbagai development tools yang tidak disertakan dalam npm package:
+
+- ESLint & Prettier untuk code quality
+- Husky untuk pre-commit hooks
+- Semantic Release untuk automated versioning
+- GitHub Actions untuk CI/CD
+- Comprehensive documentation di folder `docs/`
+
+Semua tools ini ter-setup otomatis saat Anda clone repository dan menjalankan `npm install`.
+
 ## 📚 Pelajari Lebih Lanjut
 
 - [Dokumentasi Astro](https://docs.astro.build)
 - [Dokumentasi React](https://react.dev/)
 - [Dokumentasi Tailwind CSS](https://tailwindcss.com/docs)
 - [Dokumentasi Zod](https://zod.dev/)
+
+## 📄 License
+
+MIT License - lihat file [LICENSE](./LICENSE) untuk detail.
+
+## 🙏 Acknowledgments
+
+Terima kasih kepada semua contributor dan komunitas open source yang membuat template ini mungkin.
