@@ -4,6 +4,7 @@
   "description": "Multi-preset Astro TypeScript template with React and Vue support",
   "type": "module",
   "scripts": {
+    "test": "echo \"No tests specified\" && exit 0",
     "lint": "echo \"Linting templates...\" && cd templates/react && npm run lint && cd ../vue && npm run lint",
     "format": "prettier --write .",
     "prepare": "husky"
