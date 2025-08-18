@@ -1,4 +1,4 @@
-name: CI/CD Pipeline For Astro Template
+name: CI/CD Pipeline
 
 on:
   push:
@@ -10,6 +10,7 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
+  id-token: write
 
 jobs:
   ci-cd:

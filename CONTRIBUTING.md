@@ -5,13 +5,11 @@ Terima kasih atas minat Anda untuk berkontribusi! Dokumen ini menjelaskan cara s
 ## 🛠️ Development Setup
 
 ### Prerequisites
-
 - Node.js 20+ (LTS recommended)
 - npm atau yarn
 - Git
 
 ### 1. Fork & Clone Repository
-
 ```bash
 # Fork repository di GitHub, kemudian clone
 git clone https://github.com/PamanAleph/astro-react-typescript-template.git
@@ -19,7 +17,6 @@ cd astro-react-typescript-template
 ```
 
 ### 2. Install Dependencies
-
 ```bash
 npm install
 ```
@@ -59,7 +56,6 @@ npm run bom:check     # Check for Byte Order Mark
 ## 📁 Development vs Template Structure
 
 ### Files untuk Development (tidak masuk npm package):
-
 - `.github/` - GitHub workflows dan templates
 - `.husky/` - Git hooks
 - `.vscode/` - VS Code settings
@@ -74,7 +70,6 @@ npm run bom:check     # Check for Byte Order Mark
 - `CONTRIBUTING.md` - Contribution guide
 
 ### Files untuk Template (masuk npm package):
-
 - `src/` - Source code template
 - `public/` - Static assets
 - `astro.config.mjs` - Astro configuration
@@ -86,7 +81,6 @@ npm run bom:check     # Check for Byte Order Mark
 ## 🔄 Development Workflow
 
 ### 1. Membuat Perubahan
-
 ```bash
 # Buat branch baru
 git checkout -b feature/your-feature-name
@@ -103,16 +97,13 @@ git commit -m "feat: add new feature"
 ```
 
 ### 2. Pre-commit Hooks
-
 Setiap commit akan otomatis menjalankan:
-
 - ESLint check
 - Prettier formatting
 - BOM check
 - Type checking
 
 ### 3. Pull Request
-
 ```bash
 # Push ke fork
 git push origin feature/your-feature-name
@@ -149,7 +140,6 @@ npm run bom:check     # BOM check
 ## 📦 Release Process
 
 Release dilakukan otomatis menggunakan semantic-release:
-
 1. Merge PR ke `master` branch
 2. GitHub Actions akan menjalankan CI/CD
 3. Semantic-release akan membuat release otomatis berdasarkan commit messages
@@ -158,7 +148,6 @@ Release dilakukan otomatis menggunakan semantic-release:
 ## 🤝 Code Review
 
 Semua perubahan harus melalui code review:
-
 - Pastikan CI/CD checks pass
 - Minimal 1 approval dari maintainer
 - Resolve semua conversation
@@ -167,7 +156,6 @@ Semua perubahan harus melalui code review:
 ## 📞 Bantuan
 
 Jika ada pertanyaan:
-
 1. Buka issue di GitHub
 2. Diskusi di PR yang relevan
 3. Contact maintainer

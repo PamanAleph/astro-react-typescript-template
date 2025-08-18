@@ -1,196 +1,160 @@
-# Astro React TypeScript Starter Template
+# Astro TypeScript Templates
 
-Selamat datang di starter template komprehensif yang dibangun dengan Astro, React, TypeScript, Zod, dan Tailwind CSS. Proyek ini dirancang untuk menyediakan fondasi yang kuat, dapat diskalakan, dan mudah dipelihara untuk membangun aplikasi web modern dengan rendering sisi server (SSR).
+A collection of production-ready Astro templates with TypeScript, featuring modern development tools and best practices.
 
-Template ini menerapkan praktik terbaik seperti arsitektur berbasis fitur, pemisahan concerns, dan validasi skema yang ketat untuk memastikan kualitas kode dan developer experience yang luar biasa.
+## Available Templates
 
-## 🚀 Fitur Utama
+This repository contains multiple template presets:
 
-- **Framework Astro**: Memanfaatkan keunggulan Astro untuk performa situs yang cepat.
-- **React Integration**: Menggunakan React untuk membangun komponen UI yang interaktif dan dinamis.
-- **TypeScript**: Menjamin type safety di seluruh basis kode.
-- **Tailwind CSS**: Utilitas CSS untuk styling yang cepat dan konsisten.
-- **Zod Validation**: Validasi skema yang andal untuk data API dan form.
-- **Server-Side Rendering (SSR)**: Dikonfigurasi untuk SSR (`output: 'server'`) untuk SEO yang lebih baik dan performa rendering yang cepat.
-- **API Routes**: Struktur yang jelas untuk membuat endpoint API RESTful.
-- **Struktur Proyek Terorganisir**: Desain modular dan dapat diskalakan yang terinspirasi dari Domain-Driven Design (DDD).
+### 🚀 React Template (`templates/react/`)
+- **Framework**: Astro + React + TypeScript
+- **Styling**: Tailwind CSS v4
+- **Features**: SSR support, API routes, form handling
+- **State Management**: React hooks
+- **Testing**: Vitest + React Testing Library
 
-## 🛠️ Tumpukan Teknologi
+### 🌟 Vue Template (`templates/vue/`)
+- **Framework**: Astro + Vue 3 + TypeScript
+- **Styling**: Tailwind CSS v4
+- **Features**: SSR support, API routes, form handling
+- **State Management**: Vue Composition API
+- **Testing**: Vitest + Vue Test Utils
 
-- **Framework**: [Astro](https://astro.build/)
-- **UI Library**: [React](https://react.dev/)
-- **Bahasa**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Validasi Skema**: [Zod](https://zod.dev/)
-- **Package Manager**: [npm](https://www.npmjs.com/)
+## Quick Start
 
-## 🏛️ Arsitektur Proyek
+### Using npm create
 
-Struktur proyek ini dirancang untuk skalabilitas dan pemeliharaan. Ini memisahkan concerns ke dalam lapisan yang berbeda, membuatnya lebih mudah untuk mengelola dan mengembangkan aplikasi.
+```bash
+# Create React template
+npm create astro@latest my-project -- --template github:your-username/astro-templates/templates/react
 
-```mermaid
-graph TD
-    A[User] --> B(Browser);
-    B --> C{Astro Frontend};
-    C --> D[React Components];
-    C --> E[API Routes];
-    E --> F{Zod Schema};
-    E --> G[Database/Service];
-
-    subgraph "Client-Side"
-        B
-    end
-
-    subgraph "Server-Side (Astro)"
-        C
-        D
-        E
-        F
-        G
-    end
-
-    style C fill:#f9f,stroke:#333,stroke-width:2px
-    style D fill:#bbf,stroke:#333,stroke-width:2px
-    style E fill:#bfb,stroke:#333,stroke-width:2px
+# Create Vue template
+npm create astro@latest my-project -- --template github:your-username/astro-templates/templates/vue
 ```
 
-### Struktur Direktori Utama
+### Manual Installation
 
-```text
-/
-├── public/                 # Aset statis (favicon, gambar)
-├── src/
-│   ├── components/         # Komponen UI (React & Astro)
-│   │   ├── content/        # Komponen spesifik untuk fitur atau halaman
-│   │   ├── shared/         # Komponen, hook, tipe yang dapat digunakan kembali
-│   │   └── docs/           # Dokumentasi untuk komponen
-│   ├── constant/           # Konstanta aplikasi (mis. endpoint API)
-│   ├── layout/             # Komponen layout Astro
-│   ├── pages/              # Halaman dan API routes
-│   │   ├── api/            # Endpoint API
-│   │   └── index.astro     # Halaman utama
-│   ├── styles/             # Style global
-│   ├── utils/              # Fungsi utilitas
-│   └── docs/               # Dokumentasi proyek tingkat tinggi
-├── astro.config.mjs        # Konfigurasi Astro
-├── package.json            # Dependensi dan skrip proyek
-└── tsconfig.json           # Konfigurasi TypeScript
+1. Clone the repository:
+```bash
+git clone https://github.com/your-username/astro-templates.git
+cd astro-templates
 ```
 
-Untuk detail lebih lanjut tentang arsitektur dan standar pengkodean, silakan merujuk ke direktori `src/docs`.
+2. Copy your preferred template:
+```bash
+# For React
+cp -r templates/react/ my-project/
 
-## 🧞 Perintah
-
-Semua perintah dijalankan dari root proyek di terminal:
-
-| Command           | Aksi                                            |
-| :---------------- | :---------------------------------------------- |
-| `npm install`     | Menginstal dependensi                           |
-| `npm run dev`     | Memulai server pengembangan di `localhost:4321` |
-| `npm run build`   | Membangun situs produksi Anda ke `./dist/`      |
-| `npm run preview` | Melihat pratinjau build Anda secara lokal       |
-
-## ✅ Memulai
-
-### Cara 1: Menggunakan Initializer (Direkomendasikan)
-
-```sh
-# Buat proyek baru dengan nama yang Anda inginkan
-npm create @pamanaleph/astro@latest my-awesome-project
-
-# Masuk ke direktori proyek
-cd my-awesome-project
-
-# Jalankan server pengembangan
-npm run dev
+# For Vue
+cp -r templates/vue/ my-project/
 ```
 
-### Cara 2: Menggunakan Astro Official CLI
-
-```sh
-# Buat proyek baru menggunakan template terbaru
-npm create astro@latest my-project -- --template github:PamanAleph/astro-react-typescript-template
-
-# Masuk ke direktori proyek
+3. Install dependencies:
+```bash
 cd my-project
-
-# Instal dependensi
 npm install
+```
 
-# Jalankan server pengembangan
+4. Start development:
+```bash
 npm run dev
 ```
 
-### Cara 3: Clone Manual
+## Template Features
 
-1.  **Clone repositori ini:**
+### 🏗️ Architecture
+- **Feature-based structure**: Organized by domain/feature
+- **Separation of concerns**: Clear boundaries between UI, logic, and data
+- **Type safety**: Strict TypeScript configuration
+- **API integration**: Built-in API routes with proper error handling
 
-    ```sh
-    git clone https://github.com/PamanAleph/astro-react-typescript-template.git
-    cd astro-react-typescript-template
-    ```
+### 🎨 Styling
+- **Tailwind CSS v4**: Latest version with improved performance
+- **Responsive design**: Mobile-first approach
+- **Modern CSS**: CSS custom properties and modern features
 
-2.  **Instal dependensi:**
+### 🛠️ Development Tools
+- **ESLint**: Code linting with framework-specific rules
+- **Prettier**: Code formatting
+- **Husky**: Git hooks for code quality
+- **Lint-staged**: Run linters on staged files
+- **Vitest**: Fast unit testing
 
-    ```sh
-    npm install
-    ```
+### 📦 Build & Deploy
+- **SSR Support**: Server-side rendering enabled
+- **Node.js Adapter**: Ready for deployment
+- **Optimized builds**: Production-ready configurations
 
-3.  **Jalankan server pengembangan:**
+## Template Structure
 
-    ```sh
-    npm run dev
-    ```
-
-Aplikasi Anda sekarang akan berjalan di [http://localhost:4321](http://localhost:4321).
-
-### Opsi Tambahan untuk Initializer
-
-```sh
-# Gunakan tag/branch/commit tertentu
-npm create @pamanaleph/astro@latest my-project -- --ref v0.1.0
-
-# Skip instalasi dependensi otomatis
-npm create @pamanaleph/astro@latest my-project -- --no-install
+```
+templates/
+├── react/                 # React template
+│   ├── src/
+│   │   ├── components/    # Reusable components
+│   │   ├── pages/         # Astro pages
+│   │   ├── layout/        # Layout components
+│   │   └── styles/        # Global styles
+│   ├── public/            # Static assets
+│   ├── package.json       # Dependencies
+│   ├── astro.config.mjs   # Astro configuration
+│   └── tsconfig.json      # TypeScript config
+└── vue/                   # Vue template
+    ├── src/
+    │   ├── components/    # Vue SFC components
+    │   ├── composables/   # Vue composables
+    │   ├── pages/         # Astro pages
+    │   ├── layout/        # Layout components
+    │   └── styles/        # Global styles
+    ├── public/            # Static assets
+    ├── package.json       # Dependencies
+    ├── astro.config.mjs   # Astro configuration
+    └── tsconfig.json      # TypeScript config
 ```
 
-## 🤝 Contributing
+## Development
 
-Ingin berkontribusi pada template ini? Kami sangat menghargai kontribusi Anda!
+### Prerequisites
+- Node.js 18+ 
+- npm, yarn, or pnpm
 
-### Untuk Contributors
+### Available Scripts
 
-Jika Anda ingin berkontribusi pada pengembangan template ini:
+```bash
+npm run dev          # Start development server
+npm run build        # Build for production
+npm run preview      # Preview production build
+npm run lint         # Run ESLint
+npm run format       # Format code with Prettier
+npm run test         # Run tests
+```
 
-1. **Baca panduan kontribusi**: Lihat [CONTRIBUTING.md](./CONTRIBUTING.md) untuk setup development environment
-2. **Fork repository**: Fork repository ini ke akun GitHub Anda
-3. **Setup development**: Ikuti instruksi di CONTRIBUTING.md untuk setup tools development
-4. **Buat perubahan**: Implementasikan fitur atau perbaikan
-5. **Submit PR**: Buat Pull Request dengan deskripsi yang jelas
+### Code Quality
 
-### Development Tools
+Both templates include:
+- **Pre-commit hooks**: Automatic linting and formatting
+- **Strict TypeScript**: Enhanced type checking
+- **ESLint rules**: Framework-specific best practices
+- **Prettier config**: Consistent code formatting
 
-Template ini menggunakan berbagai development tools yang tidak disertakan dalam npm package:
+## API Routes
 
-- ESLint & Prettier untuk code quality
-- Husky untuk pre-commit hooks
-- Semantic Release untuk automated versioning
-- GitHub Actions untuk CI/CD
-- Comprehensive documentation di folder `docs/`
+Both templates include example API routes:
+- `GET /api/todos/get` - Fetch todos
+- `POST /api/todos/post` - Create todo
+- `DELETE /api/todos/[id]/delete` - Delete todo
+- `GET /api/todos/[id]/get` - Get single todo
+- `PATCH /api/todos/[id]/patch` - Update todo
+- `PUT /api/todos/[id]/put` - Replace todo
 
-Semua tools ini ter-setup otomatis saat Anda clone repository dan menjalankan `npm install`.
+## Contributing
 
-## 📚 Pelajari Lebih Lanjut
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup and contribution guidelines.
 
-- [Dokumentasi Astro](https://docs.astro.build)
-- [Dokumentasi React](https://react.dev/)
-- [Dokumentasi Tailwind CSS](https://tailwindcss.com/docs)
-- [Dokumentasi Zod](https://zod.dev/)
+## License
 
-## 📄 License
+MIT License - see [LICENSE](./LICENSE) for details.
 
-MIT License - lihat file [LICENSE](./LICENSE) untuk detail.
+## Changelog
 
-## 🙏 Acknowledgments
-
-Terima kasih kepada semua contributor dan komunitas open source yang membuat template ini mungkin.
+See [CHANGELOG.md](./CHANGELOG.md) for version history and updates.
