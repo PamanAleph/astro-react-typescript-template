@@ -1,3 +1,10 @@
+# [0.3.0](https://github.com/PamanAleph/astro-react-typescript-template/compare/v0.2.0...v0.3.0) (2025-08-18)
+
+
+### Features
+
+* add @astrojs/node adapter for standalone SSR support ([e545b49](https://github.com/PamanAleph/astro-react-typescript-template/commit/e545b49ecb13c53173556d173f05fc6379a58c1a))
+
 # [0.2.0](https://github.com/PamanAleph/astro-react-typescript-template/compare/v0.1.1...v0.2.0) (2025-08-18)
 
 
