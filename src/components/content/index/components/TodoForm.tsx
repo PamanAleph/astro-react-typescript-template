@@ -10,7 +10,7 @@ export const TodoForm = ({ onSubmit, loading }: TodoFormProps) => {
   const [title, setTitle] = useState('');
   const [completed, setCompleted] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent)=> {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) {
       return;

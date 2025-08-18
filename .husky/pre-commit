@@ -1,0 +1,15 @@
+#!/bin/sh
+# Check for BOM in staged files
+echo "Checking for BOM in staged files..."
+staged_files=$(git diff --cached --name-only --diff-filter=ACM | grep -E "\.(js|ts|tsx|jsx|astro|json|md|mjs)$" || true)
+if [ -n "$staged_files" ]; then
+  for file in $staged_files; do
+    if [ -f "$file" ] && head -c 3 "$file" | xxd -p | grep -q "efbbbf"; then
+      echo "ERROR: BOM detected in $file"
+      echo "Please remove BOM from the file before committing."
+      exit 1
+    fi
+  done
+fi
+echo "No BOM detected in staged files."
+npm test

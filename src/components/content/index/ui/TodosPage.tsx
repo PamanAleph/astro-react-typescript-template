@@ -2,7 +2,7 @@ import { useTodos } from '../hooks/useTodos';
 import { TodoItem } from '../components/TodoItem';
 import { TodoForm } from '../components/TodoForm';
 
-export const TodosPage = ()=> {
+export const TodosPage = () => {
   const { todos, loading, error, addTodo, deleteTodo, refetch } = useTodos();
 
   return (

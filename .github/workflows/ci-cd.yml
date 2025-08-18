@@ -1,0 +1,76 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  ci-cd:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check for BOM in files
+        run: |
+          echo "Checking for BOM (Byte Order Mark) in text files..."
+
+          # Define file extensions to check
+          EXTENSIONS="json mjs js ts tsx jsx astro md yml yaml"
+
+          # Find and check files
+          BOM_FOUND=false
+
+          for ext in $EXTENSIONS; do
+            echo "Checking .$ext files..."
+            
+            # Find files with the extension and check for BOM
+            find . -name "*.$ext" -not -path "./node_modules/*" -not -path "./.git/*" | while read -r file; do
+              if [ -f "$file" ]; then
+                # Check if file starts with BOM (EF BB BF)
+                if xxd -l 3 "$file" 2>/dev/null | grep -q "efbb bf"; then
+                  echo "❌ BOM detected in: $file"
+                  echo "BOM_FOUND=true" >> $GITHUB_ENV
+                  exit 1
+                fi
+              fi
+            done
+          done
+
+          if [ "$BOM_FOUND" = "true" ]; then
+            echo "❌ BOM detected in one or more files. Please remove BOM and use UTF-8 without BOM encoding."
+            exit 1
+          else
+            echo "✅ No BOM detected in any files."
+          fi
+
+      - name: Run BOM check script
+        run: npm run bom:check
+
+      - name: Run tests
+        run: npm test
+
+      - name: Release (only on push to master)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          GITHUB_TOKEN: ${{ secrets.USER_TOKEN }}
+        run: npx semantic-release
