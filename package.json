@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "echo \"No tests specified\" && exit 0",
+    "bom:check": "node -e \"const fs = require('fs'); const files = process.argv.slice(2); files.forEach(file => { const content = fs.readFileSync(file); if (content[0] === 0xEF && content[1] === 0xBB && content[2] === 0xBF) { console.log('BOM detected in:', file); process.exit(1); } }); console.log('No BOM detected in staged files.');\"",
     "lint": "echo \"Linting templates...\" && cd templates/react && npm run lint && cd ../vue && npm run lint",
     "format": "prettier --write .",
     "prepare": "husky"
